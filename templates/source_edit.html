@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ 'New Source' if mode=='new' else ('Edit: ' + source.name) }}{% endblock %}
+{% block content %}
+<h1>{{ 'New Source' if mode=='new' else ('Edit Source #' + source.id|string) }}</h1>
+
+<form method="post" class="form">
+  <label>Name<input name="name" required value="{{ source.name if source else '' }}"></label>
+
+  <label>Provider
+    <select name="provider" required>
+      {% for key,prov in providers.items() %}
+      <option value="{{ key }}" {% if source and source.provider==key %}selected{% endif %}>{{ key }} — {{ prov.label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>URL<input name="url" required value="{{ source.url if source else '' }}"></label>
+  <label>Jurisdiction<input name="jurisdiction" placeholder="USA, CA, NY, etc." value="{{ source.jurisdiction if source else '' }}"></label>
+  <label class="row gap">
+    <input type="checkbox" name="enabled" {% if source and source.enabled %}checked{% endif %}> Enabled
+  </label>
+
+  <label>Config JSON
+    <textarea name="config_json" rows="12" spellcheck="false">{% if source %}{{ source.config_json }}{% else %}{}{% endif %}</textarea>
+  </label>
+
+  <div class="row gap">
+    <button class="btn primary">Save</button>
+    <a class="btn" href="{{ url_for('sources_view') }}">Cancel</a>
+  </div>
+</form>
+
+<div class="muted small">
+  <p><b>Hints per provider:</b></p>
+  <ul>
+    <li><b>federalregister</b>: {"days_back":7,"types":["RULE"]}</li>
+    <li><b>govinfo</b>: {"days_back":30}</li>
+    <li><b>congress</b>: {"days_back":30}</li>
+    <li><b>rss</b>: {"status":"passed","date_field":"published"}</li>
+    <li><b>custom_html</b>: {"item":".row",".title":"a",".link_attr":"href","date":".date","status":"passed","jurisdiction":"CA"}</li>
+  </ul>
+</div>
+{% endblock %}

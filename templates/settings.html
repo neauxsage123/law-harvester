@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<h1>Settings</h1>
+
+<form method="post" class="form">
+  <label>Congress.gov API Key
+    <input name="congress_api_key" value="{{ settings.congress_api_key }}">
+  </label>
+  <label>GovInfo API Key
+    <input name="govinfo_api_key" value="{{ settings.govinfo_api_key }}">
+  </label>
+
+  <div class="row gap">
+    <button class="btn primary">Save Settings</button>
+  </div>
+</form>
+
+<div class="muted small">
+  <p>These keys are used by their respective providers.</p>
+  <ul>
+    <li><b>Congress.gov v3</b> requires an API key (header: X-API-Key).</li>
+    <li><b>GovInfo</b> requires an API key (query param: api_key).</li>
+    <li><b>Federal Register</b> does not require a key.</li>
+    <li><b>RSS</b> and <b>Custom HTML</b> do not require keys.</li>
+  </ul>
+</div>
+{% endblock %}

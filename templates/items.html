@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Items{% endblock %}
+{% block content %}
+<h1>Items</h1>
+
+<form method="get" class="row gap">
+  <input type="text" name="jurisdiction" placeholder="Jurisdiction" value="{{ request.args.get('jurisdiction','') }}">
+  <select name="status">
+    <option value="">(any status)</option>
+    {% for s in ['passed','effective','proposed','unknown'] %}
+      <option value="{{ s }}" {% if request.args.get('status')==s %}selected{% endif %}>{{ s }}</option>
+    {% endfor %}
+  </select>
+  <select name="reviewed">
+    <option value="">(reviewed: any)</option>
+    <option value="yes" {% if request.args.get('reviewed')=='yes' %}selected{% endif %}>Yes</option>
+    <option value="no" {% if request.args.get('reviewed')=='no' %}selected{% endif %}>No</option>
+  </select>
+  <button class="btn">Filter</button>
+</form>
+
+<form method="post" action="{{ url_for('items_bulk') }}">
+  <div class="row gap" style="margin:8px 0;">
+    <select name="action">
+      <option value="mark_reviewed">Mark reviewed</option>
+      <option value="mark_unreviewed">Mark unreviewed</option>
+    </select>
+    <button class="btn">Apply to selected</button>
+  </div>
+
+  <table class="table">
+    <tr>
+      <th><input type="checkbox" onclick="toggleAllChecks(this)"></th>
+      <th>ID</th><th>Title</th><th>Juris</th><th>Status</th>
+      <th>Passed</th><th>Effective</th><th>Reviewed</th><th>Source</th>
+    </tr>
+    {% for i in items %}
+    <tr>
+      <td><input type="checkbox" name="ids" value="{{ i.id }}"></td>
+      <td>{{ i.id }}</td>
+      <td><a href="{{ i.url }}" target="_blank">{{ i.title }}</a><br>
+        <div class="muted small">{{ i.external_id or '' }}</div>
+      </td>
+      <td>{{ i.jurisdiction }}</td>
+      <td>{{ i.status }}</td>
+      <td>{{ i.passed_date or '' }}</td>
+      <td>{{ i.effective_date or '' }}</td>
+      <td>{{ '✔' if i.reviewed else '—' }}</td>
+      <td>{{ i.source_id }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</form>
+{% endblock %}

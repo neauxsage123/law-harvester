@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+
+<div class="grid">
+  <div class="card">
+    <div class="card-title">Total Items</div>
+    <div class="big">{{ total_items }}</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Effective Today</div>
+    <div class="big">{{ todays_effective }}</div>
+  </div>
+</div>
+
+<h2>Recent Runs</h2>
+<table class="table">
+  <tr><th>ID</th><th>Status</th><th>Started</th><th>Finished</th><th>Summary</th><th>Detail</th></tr>
+  {% for r in recent_runs %}
+  <tr>
+    <td>{{ r.id }}</td>
+    <td>{{ r.status }}</td>
+    <td>{{ r.started_at }}</td>
+    <td>{{ r.finished_at or '' }}</td>
+    <td><pre class="pre">{{ r.summary }}</pre></td>
+    <td><a href="{{ url_for('logs_detail', run_id=r.id) }}" target="_blank">view</a></td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h2>Recent Sources</h2>
+<table class="table">
+  <tr><th>ID</th><th>Name</th><th>Provider</th><th>Last Run</th><th>Status</th></tr>
+  {% for s in sources %}
+  <tr>
+    <td>{{ s.id }}</td>
+    <td>{{ s.name }}</td>
+    <td>{{ s.provider }}</td>
+    <td>{{ s.last_run_at or '—' }}</td>
+    <td>{{ s.last_status }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

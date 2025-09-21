@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Sources{% endblock %}
+{% block content %}
+<h1>Sources</h1>
+<div class="row gap">
+  <a class="btn primary" href="{{ url_for('source_new') }}">Add Source</a>
+</div>
+
+<table class="table">
+  <tr><th>ID</th><th>Name</th><th>Provider</th><th>URL</th><th>Juris</th><th>Enabled</th><th>Last Run</th><th>Status</th><th>Actions</th></tr>
+  {% for s in sources %}
+  <tr>
+    <td>{{ s.id }}</td>
+    <td>{{ s.name }}</td>
+    <td>{{ s.provider }}</td>
+    <td class="clip"><a href="{{ s.url }}" target="_blank">{{ s.url }}</a></td>
+    <td>{{ s.jurisdiction }}</td>
+    <td>{{ 'Yes' if s.enabled else 'No' }}</td>
+    <td>{{ s.last_run_at or '—' }}</td>
+    <td>{{ s.last_status }}</td>
+    <td class="row gap">
+      <a class="btn" href="{{ url_for('source_edit', source_id=s.id) }}">Edit</a>
+      <form method="post" action="{{ url_for('run_one', source_id=s.id) }}">
+        <button class="btn">Run</button>
+      </form>
+      <form method="post" action="{{ url_for('source_delete', source_id=s.id) }}"
+            onsubmit="return confirm('Delete this source?');">
+        <button class="btn danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h2>Available Providers</h2>
+<ul>
+  {% for key,prov in providers.items() %}
+    <li><b>{{ key }}</b> — {{ prov.label }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

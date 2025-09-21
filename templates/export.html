@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Export{% endblock %}
+{% block content %}
+<h1>Export</h1>
+<div class="row gap">
+  <a class="btn" href="{{ url_for('export_csv') }}">Download CSV</a>
+  <a class="btn" href="{{ url_for('export_json') }}">Download JSON</a>
+</div>
+<p class="muted">Exports include up to the last 10,000 items.</p>
+{% endblock %}
